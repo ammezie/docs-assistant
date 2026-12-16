@@ -1,0 +1,4 @@
+[
+  { "question": "Replace this with a question the docs answer.", "expectRefusal": false },
+  { "question": "Replace this with a question the docs don't cover.", "expectRefusal": true }
+]
