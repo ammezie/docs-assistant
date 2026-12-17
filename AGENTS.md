@@ -15,7 +15,7 @@ Out of scope: accounts, several doc sites at once, fine-tuning, agents.
 3. **The tests are the spec.** Never edit, skip, delete or weaken anything in `api/test/`, and never change `api/src/types.ts` or the function signatures in the stubs. If you believe a test is wrong, stop and explain why instead of working around it.
 4. **Hands off their files.** Apart from recording agreed decisions in `DECISIONS.md`, never write or edit `api/evals/*.json` (the eval sets), anything in `reports/`, or the README's design note and "what I'd do next" sections. Those are the human's work.
 5. **No paid calls.** Don't run anything that calls a real model provider: `pnpm ingest` against the real docs, `pnpm eval:retrieval`, `pnpm eval:answers`, or a live server with a real key. When a live check is due, print the exact commands for the human to run, and stop.
-6. **One milestone at a time,** on a branch named `m1-ingest`, `m2-retrieval`, `m3-answers` or `m4-ship`. Commit in small steps with messages that say why.
+6. **One milestone at a time,** on a branch named `m1-ingest`, `m2-retrieval`, `m3-answers` or `m4-ship`. Commit in small steps with messages that say why. In the pull request that completes a milestone, add it to `MILESTONES` in `.github/workflows/ci.yml` (for example `'m1 m2'`), so CI runs its tests from then on.
 7. **Explain as you go.** After each meaningful change, say in two or three sentences what you did and why, and point out anything subtle: an index choice, a transaction boundary, a prompt decision. The human reviews every diff, so make it reviewable.
 8. **Don't write their explain-back.** The pull request description's "How it works" section is the human's. Leave it empty in any PR you draft.
 
