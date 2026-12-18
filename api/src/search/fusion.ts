@@ -6,7 +6,10 @@ import type { SearchResult } from '../types.js';
  * each appears once, and the result is sorted best first, with `score`
  * set to the fused score. Ties keep the order of first appearance.
  */
-export function fuseRankings(lists: SearchResult[][], options: { k?: number } = {}): SearchResult[] {
+export function fuseRankings(
+  lists: SearchResult[][],
+  options: { k?: number } = {},
+): SearchResult[] {
   void lists;
   void options;
   throw new Error('Not implemented (M2): fuseRankings');

@@ -37,7 +37,9 @@ export function streamed(value: string, delayMs = 0): StreamResult {
 
 let chatModel: MockLanguageModelV4 | null = null;
 
-export function useChatModel(options: ConstructorParameters<typeof MockLanguageModelV4>[0]): MockLanguageModelV4 {
+export function useChatModel(
+  options: ConstructorParameters<typeof MockLanguageModelV4>[0],
+): MockLanguageModelV4 {
   chatModel = new MockLanguageModelV4(options);
   return chatModel;
 }

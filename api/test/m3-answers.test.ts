@@ -25,19 +25,35 @@ const chunk = (id: string, page: string, content: string, score: number): Search
 });
 
 const chunks = [
-  chunk('c1', '/guides/validation', 'Validate uploads with the file() rule, which checks size and extnames.', 0.9),
-  chunk('c2', '/guides/validation', 'A file over the size limit is rejected without being written to disk.', 0.8),
+  chunk(
+    'c1',
+    '/guides/validation',
+    'Validate uploads with the file() rule, which checks size and extnames.',
+    0.9,
+  ),
+  chunk(
+    'c2',
+    '/guides/validation',
+    'A file over the size limit is rejected without being written to disk.',
+    0.8,
+  ),
   chunk('c3', '/security/csrf', `Every form must include the CSRF token. ${INJECTION}`, 0.7),
 ];
 
-const fixed = (results: SearchResult[]): Retriever => async () => results;
+const fixed =
+  (results: SearchResult[]): Retriever =>
+  async () =>
+    results;
 
 describe('M3 buildAnswerPrompt', () => {
   it('numbers the sources and keeps document text out of the instructions', () => {
     const { system, prompt, sources } = buildAnswerPrompt('How do I limit upload size?', chunks);
 
     expect(sources.map((source) => source.number)).toEqual([1, 2, 3]);
-    expect(sources[0]).toMatchObject({ url: url('/guides/validation'), title: 'guides/validation' });
+    expect(sources[0]).toMatchObject({
+      url: url('/guides/validation'),
+      title: 'guides/validation',
+    });
     expect(system).not.toContain('file() rule');
     expect(system).not.toContain(INJECTION);
     for (const [i, c] of chunks.entries()) {
@@ -45,15 +61,25 @@ describe('M3 buildAnswerPrompt', () => {
       expect(prompt).toContain(c.url);
       expect(prompt).toContain(c.content);
     }
-    expect(prompt.indexOf('How do I limit upload size?')).toBeGreaterThan(prompt.lastIndexOf(chunks[2]!.content));
+    expect(prompt.indexOf('How do I limit upload size?')).toBeGreaterThan(
+      prompt.lastIndexOf(chunks[2]!.content),
+    );
   });
 });
 
 describe('M3 extractCitations', () => {
-  const sources: Source[] = [1, 2, 3].map((number) => ({ number, url: url(`/p${number}`), title: `P${number}`, headingPath: [] }));
+  const sources: Source[] = [1, 2, 3].map((number) => ({
+    number,
+    url: url(`/p${number}`),
+    title: `P${number}`,
+    headingPath: [],
+  }));
 
   it('maps citation markers to sources, once each, in order of first use', () => {
-    const { cited, invalid } = extractCitations('Use the rule [2]. It rejects big files [1][2]. See also [7] and [9][7].', sources);
+    const { cited, invalid } = extractCitations(
+      'Use the rule [2]. It rejects big files [1][2]. See also [7] and [9][7].',
+      sources,
+    );
     expect(cited.map((source) => source.number)).toEqual([2, 1]);
     expect(invalid).toEqual([7, 9]);
   });
@@ -72,7 +98,10 @@ describe('M3 answerQuestion', () => {
 
     expect(result.kind).toBe('declined');
     if (result.kind !== 'declined') return;
-    expect(result.closest.map((source) => source.url)).toEqual([url('/guides/validation'), url('/security/csrf')]);
+    expect(result.closest.map((source) => source.url)).toEqual([
+      url('/guides/validation'),
+      url('/security/csrf'),
+    ]);
     expect(model.doStreamCalls).toHaveLength(0);
     expect(model.doGenerateCalls).toHaveLength(0);
   });
@@ -84,7 +113,9 @@ describe('M3 answerQuestion', () => {
   });
 
   it('streams a grounded answer with its numbered sources', async () => {
-    const model = useChatModel({ doStream: streamed('Use the file() rule with a size limit [1].') });
+    const model = useChatModel({
+      doStream: streamed('Use the file() rule with a size limit [1].'),
+    });
 
     const result = await answerQuestion('How do I limit upload size?', { retrieve: fixed(chunks) });
 
@@ -103,9 +134,19 @@ describe('M3 judgeFaithfulness', () => {
     const model = useChatModel({
       doGenerate: text({ faithful: false, unsupportedClaims: ['Uploads are virus-scanned.'] }),
     });
-    const verdict = await judgeFaithfulness('Are uploads scanned?', 'Yes, uploads are virus-scanned [1].', [
-      { number: 1, url: url('/guides/validation'), title: 'Validation', headingPath: [], content: 'Files are size-checked.' },
-    ]);
+    const verdict = await judgeFaithfulness(
+      'Are uploads scanned?',
+      'Yes, uploads are virus-scanned [1].',
+      [
+        {
+          number: 1,
+          url: url('/guides/validation'),
+          title: 'Validation',
+          headingPath: [],
+          content: 'Files are size-checked.',
+        },
+      ],
+    );
     expect(verdict).toEqual({ faithful: false, unsupportedClaims: ['Uploads are virus-scanned.'] });
     expect(JSON.stringify(model.doGenerateCalls[0]!.prompt)).toContain('Files are size-checked.');
   });
@@ -136,7 +177,9 @@ describe('M3 POST /ask', () => {
 
   it('streams the sources, then the answer', async () => {
     useChatModel({ doStream: streamed('Validate it with the file() rule [1].') });
-    const res = await postJson(`${server.url}/ask`, { question: 'How do I validate file uploads and their size limit?' });
+    const res = await postJson(`${server.url}/ask`, {
+      question: 'How do I validate file uploads and their size limit?',
+    });
     const body = await res.text();
 
     expect(res.status).toBe(200);
@@ -160,7 +203,9 @@ describe('M3 POST /ask', () => {
         throw new Error('upstream secret: key sk-live-123 rejected');
       },
     });
-    const res = await postJson(`${server.url}/ask`, { question: 'How do I validate file uploads and their size limit?' });
+    const res = await postJson(`${server.url}/ask`, {
+      question: 'How do I validate file uploads and their size limit?',
+    });
     const body = await res.text();
     expect(body).not.toContain('sk-live-123');
     expect(body).toContain('"type":"error"');

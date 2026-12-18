@@ -15,7 +15,11 @@ import type { Chunk, ChunkOptions, SourceDoc } from '../types.js';
  *
  * Takes the doc's cleaned text as `text` so you can test chunking apart from cleaning.
  */
-export function chunkDocument(doc: Pick<SourceDoc, 'url' | 'title'>, text: string, options: ChunkOptions): Chunk[] {
+export function chunkDocument(
+  doc: Pick<SourceDoc, 'url' | 'title'>,
+  text: string,
+  options: ChunkOptions,
+): Chunk[] {
   void doc;
   void text;
   void options;

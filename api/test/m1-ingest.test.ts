@@ -97,7 +97,8 @@ describe('M1 chunkDocument', () => {
     const { chunks } = await validationChunks();
     expect(chunks.length).toBeGreaterThan(2);
     for (const chunk of chunks) {
-      const isLoneCodeBlock = chunk.content.trim().startsWith('```') && chunk.content.trim().endsWith('```');
+      const isLoneCodeBlock =
+        chunk.content.trim().startsWith('```') && chunk.content.trim().endsWith('```');
       if (!isLoneCodeBlock) expect(chunk.tokens).toBeLessThanOrEqual(options.maxTokens);
       expect(chunk.tokens).toBe(estimateTokens(chunk.content));
       expect(chunk.content.trim()).not.toBe('');
@@ -123,8 +124,14 @@ describe('M1 chunkDocument', () => {
     const { chunks } = await validationChunks();
     const upload = chunks.find((chunk) => chunk.content.includes('multipart form data'))!;
     expect(upload.headingPath.at(-1)).toBe('File uploads');
-    const routing = chunkDocument({ url: url('/guides/routing'), title: 'Routing' }, await cleaned('guides/routing.mdx'), options);
-    expect(routing.some((chunk) => chunk.headingPath.includes('This comment is not a heading'))).toBe(false);
+    const routing = chunkDocument(
+      { url: url('/guides/routing'), title: 'Routing' },
+      await cleaned('guides/routing.mdx'),
+      options,
+    );
+    expect(
+      routing.some((chunk) => chunk.headingPath.includes('This comment is not a heading')),
+    ).toBe(false);
   });
 
   it('loses no text', async () => {
@@ -133,7 +140,8 @@ describe('M1 chunkDocument', () => {
     const joined = squash(chunks.map((chunk) => chunk.content).join(' '));
     // Every sentence of the page survives, even when a long paragraph is split.
     for (const line of nonEmptyLines(text)) {
-      for (const sentence of line.split(/(?<=[.!?])\s+/)) expect(joined).toContain(squash(sentence));
+      for (const sentence of line.split(/(?<=[.!?])\s+/))
+        expect(joined).toContain(squash(sentence));
     }
   });
 
@@ -147,8 +155,15 @@ describe('M1 chunkDocument', () => {
   });
 
   it('repeats some text between consecutive chunks of a section', () => {
-    const paragraph = Array.from({ length: 30 }, (_, i) => `Sentence number ${i} explains one more detail of the topic.`).join(' ');
-    const chunks = chunkDocument({ url: url('/long'), title: 'Long' }, `# Long\n\n${paragraph}`, options);
+    const paragraph = Array.from(
+      { length: 30 },
+      (_, i) => `Sentence number ${i} explains one more detail of the topic.`,
+    ).join(' ');
+    const chunks = chunkDocument(
+      { url: url('/long'), title: 'Long' },
+      `# Long\n\n${paragraph}`,
+      options,
+    );
     expect(chunks.length).toBeGreaterThan(1);
     const lastWords = chunks[0]!.content.trim().split(/\s+/).slice(-3).join(' ');
     expect(chunks[1]!.content).toContain(lastWords);

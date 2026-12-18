@@ -38,7 +38,13 @@ describe('M2 metrics', () => {
 
 describe('M2 fuseRankings', () => {
   it('sums 1 / (k + rank) across lists, once per chunk, best first', () => {
-    const fused = fuseRankings([[hit('a'), hit('b'), hit('c')], [hit('c'), hit('a')]], { k: 60 });
+    const fused = fuseRankings(
+      [
+        [hit('a'), hit('b'), hit('c')],
+        [hit('c'), hit('a')],
+      ],
+      { k: 60 },
+    );
     expect(fused.map((result) => result.chunkId)).toEqual(['a', 'c', 'b']);
     expect(fused[0]!.score).toBeCloseTo(1 / 61 + 1 / 62, 10);
     expect(fused[1]!.score).toBeCloseTo(1 / 63 + 1 / 61, 10);

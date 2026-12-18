@@ -8,5 +8,6 @@ export async function resetDatabase() {
   );
   const rows = 'rows' in result ? result.rows : (result as unknown as { tablename: string }[]);
   const tables = rows.map((row) => `"${row.tablename}"`);
-  if (tables.length > 0) await db.execute(sql.raw(`truncate ${tables.join(', ')} restart identity cascade`));
+  if (tables.length > 0)
+    await db.execute(sql.raw(`truncate ${tables.join(', ')} restart identity cascade`));
 }

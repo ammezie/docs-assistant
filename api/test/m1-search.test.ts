@@ -9,7 +9,8 @@ import { resetDatabase } from './helpers/db.js';
 import { BASE_URL, copyFixtureDocs, FIXTURE_DOCS, url } from './helpers/fixtures.js';
 import { useServer } from './helpers/server.js';
 
-const embeddingCalls = () => (getEmbeddingModel() as unknown as MockEmbeddingModelV4).doEmbedCalls.length;
+const embeddingCalls = () =>
+  (getEmbeddingModel() as unknown as MockEmbeddingModelV4).doEmbedCalls.length;
 
 describe('M1 indexDocs', () => {
   beforeEach(resetDatabase);
@@ -33,7 +34,10 @@ describe('M1 indexDocs', () => {
     const dir = await copyFixtureDocs();
     await indexDocs({ dir, baseUrl: BASE_URL });
     const file = join(dir, 'security/csrf.md');
-    await writeFile(file, (await readFile(file, 'utf8')).replace('hidden input', 'hidden zebracorn input'));
+    await writeFile(
+      file,
+      (await readFile(file, 'utf8')).replace('hidden input', 'hidden zebracorn input'),
+    );
 
     const report = await indexDocs({ dir, baseUrl: BASE_URL });
 
@@ -85,7 +89,9 @@ describe('M1 GET /search', () => {
   });
 
   it('returns the closest chunks as JSON', async () => {
-    const res = await fetch(`${server.url}/search?q=${encodeURIComponent('csrf token header')}&k=2`);
+    const res = await fetch(
+      `${server.url}/search?q=${encodeURIComponent('csrf token header')}&k=2`,
+    );
     const body = await res.json();
     expect(res.status).toBe(200);
     expect(body.results).toHaveLength(2);

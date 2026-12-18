@@ -3,7 +3,9 @@ import { EMBEDDING_DIMENSIONS } from '../../src/ai/models.js';
 import { estimateTokens } from '../../src/lib/tokens.js';
 
 const STOPWORDS = new Set(
-  'the a an and or of to in on for with by is are be it its as at from that this how do does i my you your can what which when'.split(' '),
+  'the a an and or of to in on for with by is are be it its as at from that this how do does i my you your can what which when'.split(
+    ' ',
+  ),
 );
 
 // A deterministic stand-in for a real embedding model: words are reduced to

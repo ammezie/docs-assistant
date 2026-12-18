@@ -1,14 +1,17 @@
 ---
 title: Routing
 ---
-import { Callout } from '../components/Callout'
-export const meta = { section: 'basics' }
+
+import { Callout } from '../components/Callout';
+export const meta = { section: 'basics' };
 
 # Routing
 
 Routes map an HTTP method and a path to a handler. Define them in `start/routes.ts`.
 
-<Callout type="tip">Route definitions are read once at boot, so changes need a restart in production.</Callout>
+<Callout type="tip">
+  Route definitions are read once at boot, so changes need a restart in production.
+</Callout>
 
 ## Route parameters
 
@@ -17,8 +20,8 @@ A segment that starts with a colon is a parameter. Its value is available on `pa
 ```ts
 router.get('/posts/:id', ({ params }) => {
   // # This comment is not a heading
-  return Post.findOrFail(params.id)
-})
+  return Post.findOrFail(params.id);
+});
 ```
 
 Optional parameters end with a question mark, such as `/posts/:id?`.

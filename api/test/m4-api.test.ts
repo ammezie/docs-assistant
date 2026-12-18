@@ -61,12 +61,19 @@ describe('M4 API', () => {
 
   it('records feedback on an answer, and replaces a second vote', async () => {
     const id = answerIdFrom((await ask(server.url)).body);
-    expect((await postJson(`${server.url}/feedback`, { answerId: id, helpful: true })).status).toBe(204);
-    expect((await postJson(`${server.url}/feedback`, { answerId: id, helpful: false })).status).toBe(204);
+    expect((await postJson(`${server.url}/feedback`, { answerId: id, helpful: true })).status).toBe(
+      204,
+    );
+    expect(
+      (await postJson(`${server.url}/feedback`, { answerId: id, helpful: false })).status,
+    ).toBe(204);
   });
 
   it('rejects feedback for an unknown answer or a bad body', async () => {
-    const unknown = await postJson(`${server.url}/feedback`, { answerId: 'no-such-answer', helpful: true });
+    const unknown = await postJson(`${server.url}/feedback`, {
+      answerId: 'no-such-answer',
+      helpful: true,
+    });
     expect(unknown.status).toBe(404);
     expect(await unknown.json()).toMatchObject({ error: 'not_found' });
     const bad = await postJson(`${server.url}/feedback`, { helpful: 'yes' });
