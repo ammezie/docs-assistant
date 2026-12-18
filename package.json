@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "pnpm --filter @docs-assistant/contract build && pnpm --parallel --filter api --filter web dev",
     "build": "pnpm -r build",
@@ -12,6 +14,11 @@
     "test:m1": "pnpm --filter @docs-assistant/contract build && pnpm --filter api test m1",
     "test:m2": "pnpm --filter @docs-assistant/contract build && pnpm --filter api test m2",
     "test:m3": "pnpm --filter @docs-assistant/contract build && pnpm --filter api test m3",
-    "test:m4": "pnpm --filter @docs-assistant/contract build && pnpm --filter api test m4"
+    "test:m4": "pnpm --filter @docs-assistant/contract build && pnpm --filter api test m4",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }
